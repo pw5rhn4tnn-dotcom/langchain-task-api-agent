@@ -216,3 +216,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Project-specific ---
+# Any local env file. .env.example is the only committed template.
+.env
+.env.*
+!.env.example
+# Local run logs: may contain request/response bodies, never committed.
+# Evidence fragments are pasted into REPORT.md after manual review.
+logs/
+
+# macOS
+.DS_Store
