@@ -1,0 +1,31 @@
+# Direct dependencies, pinned to versions verified in a clean venv on 2026-08-13
+# (Python 3.14.6, macOS). Install with:  pip install -r requirements.txt
+
+# --- LangChain (1.x line, modern API only) ---
+# Agent is built with langchain.agents.create_agent.
+# NOTE: langchain-classic is deliberately NOT installed, so no deprecated
+# AgentExecutor / initialize_agent / LLMChain construct can be imported.
+langchain==1.3.15
+
+# --- Local LLM via Ollama (no cloud provider, no API key) ---
+# langchain-ollama is the current official integration providing ChatOllama;
+# it pulls the `ollama` python client transitively.
+langchain-ollama==1.1.0
+
+# --- Local REST API ---
+fastapi==0.141.1
+uvicorn[standard]==0.52.2
+
+# --- Real HTTP calls from the LangChain tools ---
+httpx==0.28.1
+
+# --- Configuration via .env ---
+pydantic-settings==2.15.0
+
+# Resolved transitively at pin time (listed for reference, not pinned here):
+#   langchain-core==1.5.4, langgraph==1.2.11, ollama==0.6.2,
+#   pydantic==2.13.4, python-dotenv==1.2.2
+#
+# The LLM itself is not a python dependency: install Ollama separately
+# (https://ollama.com) and pull the model named in OLLAMA_MODEL:
+#   ollama pull qwen3:8b
